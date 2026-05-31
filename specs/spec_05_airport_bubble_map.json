@@ -1,0 +1,448 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Geographic map of major Australian airport gateways. Safe inline version.",
+  "width": 720,
+  "height": 440,
+  "background": "#fffdf8",
+  "projection": {
+    "type": "mercator",
+    "center": [
+      134,
+      -27
+    ],
+    "scale": 650
+  },
+  "params": [
+    {
+      "name": "minPassengers",
+      "value": 0,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 45,
+        "step": 5,
+        "name": "Hide airports below passengers (m): "
+      }
+    }
+  ],
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "type": "Feature",
+            "properties": {
+              "name": "Australia mainland"
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    113,
+                    -35
+                  ],
+                  [
+                    115,
+                    -22
+                  ],
+                  [
+                    122,
+                    -14
+                  ],
+                  [
+                    130,
+                    -11
+                  ],
+                  [
+                    139,
+                    -16
+                  ],
+                  [
+                    146,
+                    -19
+                  ],
+                  [
+                    154,
+                    -28
+                  ],
+                  [
+                    151,
+                    -38
+                  ],
+                  [
+                    145,
+                    -39
+                  ],
+                  [
+                    138,
+                    -35
+                  ],
+                  [
+                    130,
+                    -32
+                  ],
+                  [
+                    123,
+                    -34
+                  ],
+                  [
+                    117,
+                    -35
+                  ],
+                  [
+                    113,
+                    -35
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "type": "Feature",
+            "properties": {
+              "name": "Tasmania"
+            },
+            "geometry": {
+              "type": "Polygon",
+              "coordinates": [
+                [
+                  [
+                    144,
+                    -40
+                  ],
+                  [
+                    148,
+                    -40
+                  ],
+                  [
+                    149,
+                    -43
+                  ],
+                  [
+                    146,
+                    -44
+                  ],
+                  [
+                    144,
+                    -43
+                  ],
+                  [
+                    144,
+                    -40
+                  ]
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#efe2c8",
+        "stroke": "#b99966",
+        "strokeWidth": 1.2
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "airport": "Sydney Airport",
+            "city": "Sydney",
+            "state": "NSW",
+            "iata": "SYD",
+            "latitude": -33.9399,
+            "longitude": 151.1753,
+            "total_passengers_million": 41.845862,
+            "domestic_million": 25.094541,
+            "international_million": 16.751321
+          },
+          {
+            "airport": "Melbourne Airport",
+            "city": "Melbourne",
+            "state": "VIC",
+            "iata": "MEL",
+            "latitude": -37.669,
+            "longitude": 144.841,
+            "total_passengers_million": 35.962734,
+            "domestic_million": 23.998868,
+            "international_million": 11.963866
+          },
+          {
+            "airport": "Brisbane Airport",
+            "city": "Brisbane",
+            "state": "QLD",
+            "iata": "BNE",
+            "latitude": -27.3842,
+            "longitude": 153.1175,
+            "total_passengers_million": 23.826691,
+            "domestic_million": 17.32263,
+            "international_million": 6.504061
+          },
+          {
+            "airport": "Perth Airport",
+            "city": "Perth",
+            "state": "WA",
+            "iata": "PER",
+            "latitude": -31.9403,
+            "longitude": 115.9672,
+            "total_passengers_million": 14.200502,
+            "domestic_million": 9.070312,
+            "international_million": 5.13019
+          },
+          {
+            "airport": "Adelaide Airport",
+            "city": "Adelaide",
+            "state": "SA",
+            "iata": "ADL",
+            "latitude": -34.945,
+            "longitude": 138.5306,
+            "total_passengers_million": 8.413777,
+            "domestic_million": 7.384087,
+            "international_million": 1.02969
+          },
+          {
+            "airport": "Gold Coast Airport",
+            "city": "Gold Coast",
+            "state": "QLD",
+            "iata": "OOL",
+            "latitude": -28.1644,
+            "longitude": 153.5047,
+            "total_passengers_million": 5.99828,
+            "domestic_million": 5.73401,
+            "international_million": 0.62427
+          },
+          {
+            "airport": "Cairns Airport",
+            "city": "Cairns",
+            "state": "QLD",
+            "iata": "CNS",
+            "latitude": -16.8858,
+            "longitude": 145.7553,
+            "total_passengers_million": 4.707476,
+            "domestic_million": 4.042523,
+            "international_million": 0.664953
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.total_passengers_million >= minPassengers"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "stroke": "#ffffff",
+        "strokeWidth": 1.5,
+        "opacity": 0.88,
+        "color": "#2f5d62"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "size": {
+          "field": "total_passengers_million",
+          "type": "quantitative",
+          "title": "Passengers (m)",
+          "scale": {
+            "range": [
+              120,
+              2200
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal"
+          }
+        },
+        "color": {
+          "field": "state",
+          "type": "nominal",
+          "title": "State",
+          "scale": {
+            "range": [
+              "#2f5d62",
+              "#d07a3f",
+              "#7c9a72",
+              "#b99966",
+              "#845c4a"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "airport",
+            "type": "nominal",
+            "title": "Airport"
+          },
+          {
+            "field": "iata",
+            "type": "nominal",
+            "title": "Code"
+          },
+          {
+            "field": "state",
+            "type": "nominal",
+            "title": "State"
+          },
+          {
+            "field": "total_passengers_million",
+            "type": "quantitative",
+            "title": "Total passengers (m)",
+            "format": ".1f"
+          },
+          {
+            "field": "international_million",
+            "type": "quantitative",
+            "title": "International (m)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "airport": "Sydney Airport",
+            "city": "Sydney",
+            "state": "NSW",
+            "iata": "SYD",
+            "latitude": -33.9399,
+            "longitude": 151.1753,
+            "total_passengers_million": 41.845862,
+            "domestic_million": 25.094541,
+            "international_million": 16.751321
+          },
+          {
+            "airport": "Melbourne Airport",
+            "city": "Melbourne",
+            "state": "VIC",
+            "iata": "MEL",
+            "latitude": -37.669,
+            "longitude": 144.841,
+            "total_passengers_million": 35.962734,
+            "domestic_million": 23.998868,
+            "international_million": 11.963866
+          },
+          {
+            "airport": "Brisbane Airport",
+            "city": "Brisbane",
+            "state": "QLD",
+            "iata": "BNE",
+            "latitude": -27.3842,
+            "longitude": 153.1175,
+            "total_passengers_million": 23.826691,
+            "domestic_million": 17.32263,
+            "international_million": 6.504061
+          },
+          {
+            "airport": "Perth Airport",
+            "city": "Perth",
+            "state": "WA",
+            "iata": "PER",
+            "latitude": -31.9403,
+            "longitude": 115.9672,
+            "total_passengers_million": 14.200502,
+            "domestic_million": 9.070312,
+            "international_million": 5.13019
+          },
+          {
+            "airport": "Adelaide Airport",
+            "city": "Adelaide",
+            "state": "SA",
+            "iata": "ADL",
+            "latitude": -34.945,
+            "longitude": 138.5306,
+            "total_passengers_million": 8.413777,
+            "domestic_million": 7.384087,
+            "international_million": 1.02969
+          },
+          {
+            "airport": "Gold Coast Airport",
+            "city": "Gold Coast",
+            "state": "QLD",
+            "iata": "OOL",
+            "latitude": -28.1644,
+            "longitude": 153.5047,
+            "total_passengers_million": 5.99828,
+            "domestic_million": 5.73401,
+            "international_million": 0.62427
+          },
+          {
+            "airport": "Cairns Airport",
+            "city": "Cairns",
+            "state": "QLD",
+            "iata": "CNS",
+            "latitude": -16.8858,
+            "longitude": 145.7553,
+            "total_passengers_million": 4.707476,
+            "domestic_million": 4.042523,
+            "international_million": 0.664953
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.total_passengers_million >= minPassengers"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -16,
+        "font": "Inter",
+        "fontSize": 11,
+        "fontWeight": "600",
+        "color": "#34433d"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "iata",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "title": {
+    "text": "Map: Australia\u2019s main airport gateways",
+    "subtitle": "Bubble size shows passenger volume. Use the slider to hide smaller airports and hover for details.",
+    "anchor": "start",
+    "font": "Inter",
+    "fontSize": 18,
+    "fontWeight": "700",
+    "color": "#23312d",
+    "subtitleFont": "Inter",
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6f6558"
+  },
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "legend": {
+      "labelFont": "Inter",
+      "titleFont": "Inter",
+      "labelColor": "#4c5a54",
+      "titleColor": "#34433d"
+    },
+    "font": "Inter"
+  },
+  "usermeta": {
+    "interactivity": "Slider filters smaller airports. Hover shows airport details. This is the required geographic map."
+  }
+}

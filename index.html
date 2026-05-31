@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Is Australia’s tourism comeback actually back?</title>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <div class="kicker">FIT2179 Data Visualisation 2</div>
+      <h1>Is Australia’s tourism comeback actually back?</h1>
+      <p class="sub">Australia is welcoming visitors again, but the comeback is not as simple as “everything is back to normal”. This page follows who is returning, where they enter, where they stay, and where the money is flowing.</p>
+    </div>
+    <aside class="stat-card">
+      <div class="big-number">12</div>
+      <strong>Interactive Vega-Lite visualisations</strong>
+      <p class="note">Use the sliders, dropdowns, checkboxes, clickable legends and hover tooltips to explore the tourism comeback instead of only reading it.</p>
+    </aside>
+  </header>
+
+  <nav class="jump-nav" aria-label="Page sections">
+    <a href="#return">The return</a>
+    <a href="#money">Money</a>
+    <a href="#seasonality">Seasonality</a>
+    <a href="#gateways">Gateways</a>
+    <a href="#countries">Countries</a>
+    <a href="#ending">Is it back?</a>
+  </nav>
+
+  <section class="interaction-panel">
+    <div>
+      <strong>How to use this page</strong>
+      <p>Hover over marks for exact values. Use sliders to hide smaller categories. Click legends or chart items to focus one group. Double-click selected chart items to reset when available.</p>
+    </div>
+  </section>
+
+  <section class="story-section" id="return">
+    <div class="section-title"><span>1</span><h2>The return was slow, then suddenly normal again</h2></div>
+    <p class="note">The first charts set up the main story: tourism did not bounce back in one clean line. It climbed slowly, with seasonal jumps and dips, before getting close to the old 2019 level.</p>
+    <div class="chart-block">
+      <h3>Visitor arrivals compared with the 2019 level</h3>
+      <p>The dashed line marks the pre-pandemic benchmark. Hover for exact values, then drag/scroll on the chart to zoom into a period.</p>
+      <div id="vis1" class="chart"></div>
+    </div>
+    <div class="chart-block">
+      <h3>Arrivals and departures moved together again</h3>
+      <p>Outbound travel also recovered strongly, so the tourism comeback is not only about people entering Australia, but also Australians travelling again.</p>
+      <div id="vis2" class="chart"></div>
+    </div>
+  </section>
+
+  <section class="story-section" id="money">
+    <div class="section-title"><span>2</span><h2>The money tells a slightly different story</h2></div>
+    <p class="note">Domestic overnight trips bring the largest spend, while international travellers are smaller in trip count but still important because of how much money they bring into Australia.</p>
+    <div class="grid-two">
+      <div class="chart-block">
+        <h3>Spend by traveller type</h3>
+        <p>Use the slider to hide lower-growth categories. Bars show spending size, while colour shows growth compared with the previous year.</p>
+        <div id="vis3" class="chart"></div>
+      </div>
+      <div class="chart-block">
+        <h3>Trips compared with spending</h3>
+        <p>Use the spend slider or click the legend to focus on one traveller type. More trips does not always mean proportionally more spend.</p>
+        <div id="vis7" class="chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section" id="seasonality">
+    <div class="section-title"><span>3</span><h2>Seasonality still shapes tourism</h2></div>
+    <p class="note">The heatmap makes the seasonal pattern easier to see than a long table. Darker months show stronger visitor numbers.</p>
+    <div class="chart-block">
+      <h3>Monthly visitor seasonality</h3>
+      <p>Change the year to compare the most recent available months.</p>
+      <div id="vis4" class="chart"></div>
+    </div>
+  </section>
+
+  <section class="story-section" id="gateways">
+    <div class="section-title"><span>4</span><h2>Most visitors still pass through a few big gateways</h2></div>
+    <p class="note">Most international movement happens through a small number of airport gateways. The map is not just decoration: it shows the spatial concentration of Australia's tourism entry points.</p>
+    <div class="chart-block">
+      <h3>Major airport gateways</h3>
+      <p>Bubble size represents total passengers. The slider can hide smaller airports to reduce clutter.</p>
+      <div id="vis5" class="chart mapchart"></div>
+    </div>
+    <div class="chart-block">
+      <h3>Domestic and international airport traffic</h3>
+      <p>This range-dot chart compares the domestic and international mix for each airport.</p>
+      <div id="vis6" class="chart"></div>
+    </div>
+  </section>
+
+  <section class="story-section" id="countries">
+    <div class="section-title"><span>5</span><h2>The countries behind the comeback are changing</h2></div>
+    <p class="note">The final section shifts from overall recovery to the people behind it. Some markets are near or above 2019, while others are still rebuilding.</p>
+    <div class="grid-two">
+      <div class="chart-block">
+        <h3>Top source countries, March 2019 vs March 2026</h3>
+        <p>Click a country to focus its before-and-after bars. Double-click to reset.</p>
+        <div id="vis8" class="chart"></div>
+      </div>
+      <div class="chart-block">
+        <h3>Where visitors planned to stay</h3>
+        <p>Tick the box to switch from raw arrivals to year-on-year growth.</p>
+        <div id="vis9" class="chart"></div>
+      </div>
+    </div>
+    <div class="chart-block">
+      <h3>Victoria's visitor mix</h3>
+      <p>Because this assignment is made from Victoria, this compact stacked bar gives the local view of source countries.</p>
+      <div id="vis10" class="chart smallchart"></div>
+    </div>
+  </section>
+
+  <section class="story-section" id="ending">
+    <div class="section-title"><span>6</span><h2>So, is tourism really back?</h2></div>
+    <p class="note">The last two charts are here to make the ending less vague. Some source countries are already above their 2019 level, but the state-level picture is still uneven.</p>
+    <div class="grid-two">
+      <div class="chart-block">
+        <h3>Which source countries recovered the most?</h3>
+        <p>The dotted line is the old 2019 level. Use the checkbox or slider to focus only on stronger recovery markets.</p>
+        <div id="vis11" class="chart"></div>
+      </div>
+      <div class="chart-block">
+        <h3>State stays: March 2019 vs March 2026</h3>
+        <p>Click a state in the legend to isolate its line and compare before/after recovery more clearly.</p>
+        <div id="vis12" class="chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Author:</strong> Muhammad Haziq · <strong>Date:</strong> May 2026<br>
+    <strong>Data sources:</strong> Australian Bureau of Statistics, Tourism Research Australia, Bureau of Infrastructure and Transport Research Economics. Data has been reduced and reshaped so the page loads quickly. Generative AI was used to help draft text, structure the webpage, and refine Vega-Lite code; the final topic, editing, checks and submission decisions are my own.
+  </footer>
+</main>
+<script src="js_main.js"></script>
+</body>
+</html>
